@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyek Saya | Banyu Ganesha Widiyana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #60a5fa;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #475569;
+            --gray-light: #e2e8f0;
+            --shadow: 0 20px 40px -10px rgba(0,0,0,0.08);
+            --shadow-lg: 0 30px 60px -15px rgba(0,0,0,0.15);
+            --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            --border-radius: 32px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background: linear-gradient(135deg, #fafcff 0%, #ffffff 100%);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== ANIMASI ENTRANCE ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .animate-fade {
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .animate-up {
+            opacity: 0;
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        .animate-left {
+            opacity: 0;
+            animation: slideLeft 0.8s ease forwards;
+        }
+
+        .animate-right {
+            opacity: 0;
+            animation: slideRight 0.8s ease forwards;
+        }
+
+        .animate-scale {
+            opacity: 0;
+            animation: scaleIn 0.8s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        .delay-5 { animation-delay: 1s; }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.3rem;
+            transform: rotate(10deg);
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(0deg) scale(1.1);
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-back {
+            background: var(--gray-light);
+            color: var(--dark);
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-back:hover {
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            color: white;
+            transform: translateX(-5px);
+            box-shadow: 0 10px 20px rgba(37,99,235,0.2);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            height: 100vh;
+            background: white;
+            z-index: 1001;
+            padding: 100px 40px;
+            transition: 0.5s ease;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .mobile-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .mobile-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 1.3rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .mobile-links a:hover {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+
+        .mobile-cta {
+            display: inline-block;
+            margin-top: 40px;
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ===== HERO PROJECTS ===== */
+        .projects-hero {
+            padding: 160px 0 80px;
+            background: radial-gradient(circle at 80% 30%, rgba(37,99,235,0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 70%, rgba(139,92,246,0.03) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .projects-hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(37,99,235,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -150px;
+            right: -100px;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .projects-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .projects-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border: 1px solid var(--gray-light);
+            opacity: 0;
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        .projects-hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: slideUp 0.8s ease forwards 0.2s;
+        }
+
+        .projects-hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .projects-hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0;
+            animation: slideUp 0.8s ease forwards 0.3s;
+        }
+
+        .projects-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            opacity: 0;
+            animation: slideUp 0.8s ease forwards 0.4s;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* ===== FILTER SECTION - DENGAN KATEGORI NEWS ===== */
+        .filter-section {
+            padding: 40px 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-light);
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: scaleIn 0.8s ease forwards 0.5s;
+        }
+
+        .filter-btn {
+            padding: 12px 28px;
+            border: none;
+            background: transparent;
+            color: var(--gray);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn i {
+            font-size: 1rem;
+        }
+
+        .filter-btn:hover {
+            color: var(--primary);
+            background: rgba(37,99,235,0.05);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 5px 15px rgba(37,99,235,0.3);
+        }
+
+        /* ===== PROJECTS GRID ===== */
+        .projects-section {
+            padding: 40px 0 100px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid var(--gray-light);
+            opacity: 0;
+            animation: scaleIn 0.6s ease forwards;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .project-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            opacity: 0;
+            transition: 0.4s;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-tech-stack span {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .project-content {
+            padding: 24px 24px 28px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            background: white;
+        }
+
+        /* ===== PROJECT CATEGORY - DIPERKECIL! ===== */
+        .project-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            align-self: flex-start;
+            letter-spacing: 0.3px;
+        }
+
+        .project-category i {
+            font-size: 0.7rem;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .project-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--gray-light);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .project-link i {
+            font-size: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+
+        .project-link:hover {
+            gap: 15px;
+            color: var(--secondary);
+        }
+
+        .project-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            border-radius: 50px;
+            margin: 40px 0 60px;
+            color: white;
+            text-align: center;
+            opacity: 0;
+            animation: scaleIn 0.8s ease forwards 0.8s;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            color: var(--primary);
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: 0.4s;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+            background: var(--light);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .projects-hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .btn-back {
+                display: none;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .projects-hero {
+                padding: 130px 0 60px;
+            }
+            
+            .projects-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .projects-stats {
+                gap: 30px;
+                flex-wrap: wrap;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .filter-container {
+                border-radius: 30px;
+                padding: 12px;
+            }
+            
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-content p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .projects-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .projects-hero p {
+                font-size: 1rem;
+            }
+            
+            .projects-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                width: 100%;
+                border-radius: 20px;
+            }
+            
+            .filter-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .project-title {
+                font-size: 1.3rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">BG</div>
+                    <div class="logo-text">Banyu<span>Ganesha</span></div>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html#home">Beranda</a></li>
+                    <li><a href="about.html">Tentang</a></li>
+                    <li><a href="projects.html" class="active">Proyek</a></li>
+                    <li><a href="contact.html">Kontak</a></li>
+                </ul>
+                <a href="index.html" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </a>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu">
+        <div class="close-menu">
+            <i class="fas fa-times"></i>
+        </div>
+        <ul class="mobile-links">
+            <li><a href="index.html#home">Beranda</a></li>
+            <li><a href="about.html">Tentang</a></li>
+            <li><a href="projects.html">Proyek</a></li>
+            <li><a href="index.html#contact">Kontak</a></li>
+        </ul>
+        <a href="index.html#contact" class="mobile-cta">Hubungi Saya</a>
+    </div>
+
+    <!-- HERO PROJECTS -->
+    <section class="projects-hero">
+        <div class="container">
+            <div class="projects-hero-content">
+                <div class="projects-hero-badge">
+                    <i class="fas fa-code-branch"></i> Portofolio Karya
+                </div>
+                <h1>
+                    Proyek & <span>Karya</span> Terbaru
+                </h1>
+                <p>
+                    Berikut adalah proyek-proyek yang telah saya kerjakan, dari website e-commerce, 
+                    top up game, portal berita, sistem report, hingga company profile.
+                </p>
+                <div class="projects-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Total Proyek</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label">Kategori</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Kepuasan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTER KATEGORI - DENGAN TIPE NEWS BARU -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-layer-group"></i> Semua
+                </button>
+                <button class="filter-btn" data-filter="ecommerce">
+                    <i class="fas fa-shopping-cart"></i> E-Commerce
+                </button>
+                <button class="filter-btn" data-filter="news">
+                    <i class="fas fa-newspaper"></i> News
+                </button>
+                <button class="filter-btn" data-filter="report">
+                    <i class="fas fa-file-alt"></i> E-Report
+                </button>
+                <button class="filter-btn" data-filter="company">
+                    <i class="fas fa-building"></i> Company
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS GRID - 5 CARD DENGAN KATEGORI NEWS -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="projects-grid">
+                <!-- PROJECT 1 - Techmobile Store (E-Commerce) -->
+                <div class="project-card" data-category="ecommerce">
+                    <div class="project-img-wrapper">
+                        <img src="img/techmobile.png" alt="Techmobile Store" class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-tech-stack">
+                                <span>PHP</span>
+                                <span>MySQL</span>
+                                <span>MariaDB</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">
+                            <i class="fas fa-shopping-cart"></i> E-Commerce
+                        </span>
+                        <h3 class="project-title">Techmobile Store</h3>
+                        <p class="project-desc">
+                            Website e-commerce untuk penjualan produk elektronik dengan fitur 
+                            pembayaran online, keranjang belanja, dan pelacakan pengiriman.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">PHP</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">MariaDB</span>
+                        </div>
+                        <a href="#" class="project-link">
+                            <span>Lihat Detail</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 2 - MangTopUp (E-Commerce) -->
+                <div class="project-card" data-category="ecommerce">
+                    <div class="project-img-wrapper">
+                        <img src="img/topup.png" alt="MangTopUp - Top Up Game" class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-tech-stack">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>Javascript</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">
+                            <i class="fas fa-shopping-cart"></i> E-Commerce
+                        </span>
+                        <h3 class="project-title">MangTopUp</h3>
+                        <p class="project-desc">
+                            Website top up game online tercepat dan terpercaya. Melayani Mobile Legends, 
+                            Roblox, PUBG Mobile, Free Fire, Honor of Kings, Genshin Impact, dan berbagai game populer lainnya.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                        <a href="#" class="project-link">
+                            <span>Lihat Detail</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 3 - Nouvelles News Website (NEWS) - KATEGORI BARU -->
+                <div class="project-card" data-category="news">
+                    <div class="project-img-wrapper">
+                        <img src="img/news.png" alt="Nouvelles News Website" class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-tech-stack">
+                                <span>HTML</span>
+                                <span>FetchAPI</span>
+                                <span>JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">
+                            <i class="fas fa-newspaper"></i> News Portal
+                        </span>
+                        <h3 class="project-title">Nouvelles News</h3>
+                        <p class="project-desc">
+                            Portal berita digital modern dengan 6 kategori: Berita Utama, Bisnis, Teknologi, 
+                            Olahraga, Kesehatan, dan Hiburan. Dilengkapi sistem langganan premium dan berita real-time.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">FetchAPI</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                        <a href="#" class="project-link">
+                            <span>Lihat Detail</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 4 - Dealership E-Report (E-Report) -->
+                <div class="project-card" data-category="report">
+                    <div class="project-img-wrapper">
+                        <img src="img/ereport.png" alt="Dealership E-Report" class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-tech-stack">
+                                <span>JavaScript</span>
+                                <span>HTML</span>
+                                <span>CSS</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">
+                            <i class="fas fa-file-alt"></i> E-Report
+                        </span>
+                        <h3 class="project-title">Dealership E-Report</h3>
+                        <p class="project-desc">
+                            Website e-report untuk perusahaan otomotif dengan fitur pelaporan 
+                            penjualan, analisis data, dan visualisasi grafik interaktif.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                        <a href="#" class="project-link">
+                            <span>Lihat Detail</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 5 - Ferrari Company Profile (Company) -->
+                <div class="project-card" data-category="company">
+                    <div class="project-img-wrapper">
+                        <img src="img/company.png" alt="Ferrari Company Website" class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-tech-stack">
+                                <span>HTML</span>
+                                <span>Tailwind</span>
+                                <span>Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">
+                            <i class="fas fa-building"></i> Company
+                        </span>
+                        <h3 class="project-title">Ferrari Company Profile</h3>
+                        <p class="project-desc">
+                            Website resmi perusahaan Ferrari dengan informasi tentang sejarah, 
+                            produk, layanan, dan galeri kendaraan premium.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">Tailwind</span>
+                            <span class="tag">Bootstrap</span>
+                        </div>
+                        <a href="#" class="project-link">
+                            <span>Lihat Detail</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Tertarik dengan proyek saya?</h2>
+                <p>Saya selalu terbuka untuk kolaborasi dan proyek baru. Mari diskusikan ide Anda!</p>
+                <a href="index.html#contact" class="btn-cta">
+                    <i class="fas fa-paper-plane"></i> Hubungi Saya
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3 style="margin-bottom: 15px; font-size: 1.6rem;">Banyu Ganesha</h3>
+                    <p style="color: rgba(255,255,255,0.8); max-width: 300px;">
+                        Full Stack Developer dan Content Creator yang berbagi tentang IT, Diniyyah, dan English.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 20px; color: white; font-size: 1.2rem;">Navigasi</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 12px;"><a href="index.html#home" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: 0.3s;">Beranda</a></li>
+                        <li style="margin-bottom: 12px;"><a href="about.html" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: 0.3s;">Tentang</a></li>
+                        <li style="margin-bottom: 12px;"><a href="projects.html" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: 0.3s;">Proyek</a></li>
+                        <li style="margin-bottom: 12px;"><a href="contact.html" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: 0.3s;">Kontak</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 20px; color: white; font-size: 1.2rem;">Sosial Media</h4>
+                    <div style="display: flex; gap: 20px;">
+                        <a href="https://www.instagram.com/b4n.yuu/" target="_blank" style="color: white; font-size: 1.5rem; transition: 0.3s;"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/channel/UCcWkywGODDcxQqalo56oUCw" target="_blank" style="color: white; font-size: 1.5rem; transition: 0.3s;"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.linkedin.com/in/banyu-ganesha-widiyana-b48413269/" target="_blank" style="color: white; font-size: 1.5rem; transition: 0.3s;"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/Banyunyu" target="_blank" style="color: white; font-size: 1.5rem; transition: 0.3s;"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 Banyu Ganesha Widiyana. All rights reserved. | banyuidn.my.id</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Navigation
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const closeMenu = document.querySelector('.close-menu');
+
+        hamburger.addEventListener('click', function() {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenu.addEventListener('click', function() {
+            mobileMenu.classList.remove('active');
+        });
+
+        // Filter Projects - DENGAN KATEGORI NEWS
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterBtns.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                projectCards.forEach(card => {
+                    if (filterValue === 'all') {
+                        card.style.display = 'flex';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        const category = card.getAttribute('data-category');
+                        if (category === filterValue) {
+                            card.style.display = 'flex';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 50);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    }
+                });
+            });
+        });
+
+        // Smooth Scroll untuk anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            if (!anchor.href.includes('index.html') && anchor.getAttribute('href') !== '#') {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId && targetId !== '#') {
+                        const target = document.querySelector(targetId);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth' });
+                            mobileMenu.classList.remove('active');
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
